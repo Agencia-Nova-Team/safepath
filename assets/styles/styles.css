@@ -123,9 +123,17 @@ nav a:focus-visible,
     max-width: 460px
 }
 
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     background: var(--teal);
     color: #fff;
@@ -134,6 +142,23 @@ nav a:focus-visible,
     border-radius: 6px;
     text-decoration: none;
     box-shadow: 0 6px 14px var(--shadow)
+}
+
+.btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid #8a99a5;
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: #eef4f7;
+}
+
+.btn-sm {
+    padding: 10px 16px;
+    font-size: 14px;
+    min-height: 44px;
 }
 
 .mock {
@@ -477,6 +502,397 @@ section.block h2 {
     margin: 0 auto;
 }
 
+/* ---- Sección interactiva: Perfil, Simulacros y Ubicación ---- */
+.prep-band {
+    background: var(--band);
+    padding: 56px 0 64px;
+    margin-top: 48px;
+    text-align: center;
+}
+
+.prep-sub {
+    max-width: 680px;
+    margin: 0 auto 32px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #263238;
+}
+
+.prep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.prep-card {
+    background: #fff;
+    padding: 24px;
+}
+
+.card-head,
+.saved-route-head,
+.drill-top,
+.tips-header,
+.progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.prep-card h3,
+.drill-section h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.badge,
+.sim-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.badge-teal {
+    background: #e1f3f3;
+    color: #0b5e60;
+}
+
+.badge-emerald {
+    background: #dff3eb;
+    color: #1f6b4e;
+}
+
+.badge-amber {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-red {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.field-group {
+    border: 1px solid #dce4ea;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.field-group legend {
+    padding: 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.choice-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.choice-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--teal);
+    flex: none;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.status-note {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f6b4e;
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+.caregiver-preview,
+.info-panel {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid #dce4ea;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.info-panel ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.info-panel li {
+    margin-bottom: 4px;
+}
+
+.alert-banner {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.alert-banner[hidden] {
+    display: none;
+}
+
+.alert-warn {
+    background: #fffbeb;
+    border: 1.5px solid #b45309;
+    color: #78350f;
+}
+
+.alert-warn strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #dce4ea;
+    margin: 18px 0;
+}
+
+.saved-route-head h4,
+.tips-header h4 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.drill-section {
+    background: #fff;
+    padding: 24px;
+    text-align: left;
+}
+
+.muted-text {
+    font-size: 14px;
+    color: #4a5b68;
+}
+
+.sim-pill {
+    background: #e1f3f3;
+    color: #0b5e60;
+}
+
+.sim-pill.is-active {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #b45309;
+}
+
+.drill-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 16px;
+}
+
+.drill-start-wrap {
+    margin-bottom: 16px;
+}
+
+.drill-player {
+    border: 1.5px solid #b45309;
+    border-radius: 10px;
+    padding: 18px;
+    background: #fffdf7;
+    margin-bottom: 18px;
+}
+
+.drill-player[hidden] {
+    display: none;
+}
+
+.sim-banner {
+    background: #fef3c7;
+    color: #78350f;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.progress-head {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--teal);
+    transition: width .2s ease;
+}
+
+.drill-step-box {
+    background: #fff;
+    border: 1px solid #dce4ea;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.drill-step-box h4 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.drill-step-box p {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.drill-step-box.text-large h4 {
+    font-size: 21px;
+}
+
+.drill-step-box.text-large p {
+    font-size: 19px;
+    line-height: 1.65;
+}
+
+.drill-step-box.high-contrast {
+    background: #122631;
+    color: #ffffff;
+    border-color: #122631;
+}
+
+.prep-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #dce4ea;
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pill-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1.5px solid #8a99a5;
+    background: #fff;
+    color: var(--navy);
+    font: 600 13px Inter, "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.pill-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+}
+
+.pill-btn:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.tips-list {
+    display: grid;
+    gap: 10px;
+}
+
+.tip-card {
+    background: var(--card);
+    border: 1px solid #dce4ea;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.tip-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.tip-card p {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.checklist li {
+    background: var(--card);
+    border: 1px solid #dce4ea;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.checklist label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checklist-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checklist input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--teal);
+    flex: none;
+}
+
+.checklist li.done .task-text {
+    text-decoration: line-through;
+    color: #566670;
+}
+
 .commit {
     text-align: center;
     padding: 48px 24px 56px
@@ -613,10 +1029,7 @@ button.btn {
 .social {
     display: flex;
     gap: 12px;
-    margin-top: 8px
-}
-
-.social {
+    margin-top: 8px;
     flex-wrap: wrap
 }
 
@@ -819,6 +1232,15 @@ footer .copy {
         grid-template-columns: repeat(2, 1fr)
     }
 
+    .prep-grid,
+    .prep-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .drill-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .hero h1 {
         font-size: 44px
     }
@@ -866,6 +1288,7 @@ footer .copy {
     .band .about,
     .contact-grid,
     .row2,
+    .drill-controls,
     footer .cols {
         grid-template-columns: 1fr
     }
