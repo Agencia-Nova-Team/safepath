@@ -91,4 +91,32 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
             subir.hidden = window.scrollY < 400;
         });
     }
+
+    const navToggle = document.querySelector(".nav-toggle");
+    const menuPrincipal = document.getElementById("menu-principal");
+
+    if (navToggle && menuPrincipal) {
+        navToggle.addEventListener("click", () => {
+            const abierto = menuPrincipal.classList.toggle("abierto");
+            navToggle.setAttribute("aria-expanded", String(abierto));
+            navToggle.setAttribute("aria-label", abierto ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+        });
+
+        menuPrincipal.querySelectorAll("a").forEach((enlace) => {
+            enlace.addEventListener("click", () => {
+                menuPrincipal.classList.remove("abierto");
+                navToggle.setAttribute("aria-expanded", "false");
+                navToggle.setAttribute("aria-label", "Abrir menú de navegación");
+            });
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && menuPrincipal.classList.contains("abierto")) {
+                menuPrincipal.classList.remove("abierto");
+                navToggle.setAttribute("aria-expanded", "false");
+                navToggle.setAttribute("aria-label", "Abrir menú de navegación");
+                navToggle.focus();
+            }
+        });
+    }
 })();

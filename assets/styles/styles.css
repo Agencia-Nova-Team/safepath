@@ -47,14 +47,6 @@ header .wrap {
     height: 72px
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 18px
-}
-
 nav {
     display: flex;
     gap: 22px;
@@ -64,6 +56,38 @@ nav {
 nav a {
     color: var(--text);
     text-decoration: none
+}
+
+.brand {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand:focus-visible,
+.nav-toggle:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+}
+
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid #cfd8df;
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
 }
 
 .btn:hover {
@@ -447,6 +471,12 @@ section.block h2 {
     margin: 0 auto 14px
 }
 
+.cards.who {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 760px;
+    margin: 0 auto;
+}
+
 .commit {
     text-align: center;
     padding: 48px 24px 56px
@@ -798,10 +828,33 @@ footer .copy {
     header .wrap {
         height: auto;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        padding-top: 12px;
-        padding-bottom: 12px
+        justify-content: space-between;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 10px;
+        margin-top: 8px;
+        border-top: 1px solid #e6ebef;
+        font-size: 16px;
+    }
+
+    header nav.abierto {
+        display: flex;
+    }
+
+    header nav a {
+        width: 100%;
+        padding: 8px 4px;
     }
 
     .hero .wrap {
@@ -809,6 +862,7 @@ footer .copy {
     }
 
     .cards,
+    .cards.who,
     .band .about,
     .contact-grid,
     .row2,

@@ -18,10 +18,12 @@
 </head>
 
 <body>
+
     <header>
         <div class="wrap">
-            <div class="brand"><svg class="logo" role="img" aria-label="SafePath" width="60" height="56"
-                    viewBox="22 14 84 78" xmlns="http://www.w3.org/2000/svg">
+            <a href="#inicio" class="brand" aria-label="SafePath, ir al inicio">
+                <svg class="logo" role="img" aria-label="SafePath" width="60" height="56" viewBox="22 14 84 78"
+                    xmlns="http://www.w3.org/2000/svg">
                     <title>SafePath</title>
                     <path
                         d="M62 54C70 52 78 53 77 57C76 60 68 59 66.5 61C65 63 76 63.5 77 66.5C77.5 70 66 71 60 70C53 69 49 66 50.5 63C52 59 58 58 62 56Z"
@@ -38,8 +40,16 @@
                         <tspan fill="#0e465d">Safe</tspan>
                         <tspan fill="#379974">Path</tspan>
                     </text>
-                </svg></div>
-            <nav aria-label="Principal">
+                </svg>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"
+                aria-label="Abrir menú de navegación">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
+            <nav id="menu-principal" aria-label="Principal">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobre">Sobre SafePath</a>
                 <a href="#funciones">Funcionalidades</a>
@@ -261,28 +271,19 @@
                         <circle cx="16" cy="7" r="4" fill="#108a8c" />
                         <path d="M16 13v12h12l5 10M12 18a9 9 0 1 0 12 12" />
                     </svg>
-                    <h3>Personas con discapacidad</h3>
-                    <p>Accesibilidad para todos los tipos de movilidad y sensorial.</p>
+                    <h3>Adultos mayores con movilidad reducida</h3>
+                    <p>Rutas accesibles sin escaleras y alertas claras adaptadas a sus capacidades.</p>
                 </div>
                 <div class="card">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#108a8c" stroke-width="3"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="18" cy="6" r="4" fill="#108a8c" />
-                        <path d="M18 12v13M18 25l-4 11M18 25l4 11M28 14v22M24 36h8" />
+                        <circle cx="14" cy="8" r="4" fill="#108a8c" />
+                        <path d="M14 14v11M14 25l-4 11M14 25l4 11" />
+                        <circle cx="27" cy="11" r="3.5" fill="#108a8c" />
+                        <path d="M27 16v9M27 25l-3 11M27 25l3 11M18 19h6" />
                     </svg>
-                    <h3>Mayores</h3>
-                    <p>Navegación segura y sencilla para adultos mayores.</p>
-                </div>
-                <div class="card">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#108a8c" stroke-width="3"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="6" r="4" fill="#108a8c" />
-                        <path d="M12 12v12M12 24l-4 12M12 24l4 12M20 18h14a8 8 0 0 1-8 10h-6z" />
-                        <circle cx="23" cy="34" r="2" />
-                        <circle cx="32" cy="34" r="2" />
-                    </svg>
-                    <h3>Padres con niños pequeños</h3>
-                    <p>Rutas amigables para familias en movimiento.</p>
+                    <h3>Familiares y cuidadores</h3>
+                    <p>Seguimiento de estado, ubicación compartida y herramientas de coordinación en emergencias.</p>
                 </div>
             </div>
         </section>
@@ -529,7 +530,7 @@
                         <li><a href="#inicio">Inicio</a></li>
                         <li><a href="#sobre">Sobre SafePath</a></li>
                         <li><a href="#funciones">Funcionalidades</a></li>
-                        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+                        <li><a href="#preguntas">Preguntas</a></li>
                         <li><a href="#contacto">Contacto</a></li>
                     </ul>
                 </nav>
