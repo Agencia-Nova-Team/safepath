@@ -54,20 +54,24 @@ HTML5, CSS3 y JavaScript (sin frameworks CSS). Fuentes: Google Fonts (Inter y Po
 ## Estructura del proyecto
 
 ```
-.
-├── README.md
-└── public
-    ├── index.html
-    ├── favicon.ico
-    └── assets
-        ├── styles
-        │   └── styles.css
-        ├── images
-        │   ├── app-store.png
-        │   ├── google-play.png
-        │   └── logo.svg
-        └── scripts
-            └── main.js
+safepath/
+├── .firebase/
+├── assets/
+│   ├── images/
+│   │   ├── app-store.png
+│   │   ├── google-play.png
+│   │   └── logo.svg
+│   ├── scripts/
+│   │   ├── firebase-config.js
+│   │   └── main.js
+│   └── styles/
+│       └── styles.css
+├── .firebaserc
+├── .gitignore
+├── favicon.ico
+├── firebase.json
+├── index.html
+└── README.md
 ```
 
 ## Cómo ejecutarlo
