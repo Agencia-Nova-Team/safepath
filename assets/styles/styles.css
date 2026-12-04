@@ -1995,3 +1995,63 @@ footer .copy {
 #rutas .btn-outline {
     border: 1.5px solid #8a99a5;
 }
+
+/* ---- EP02 & EP03 (US11 - US24): Alerts, Drill vs Emergency & Accessibility ---- */
+.alert-acc-card {
+    text-align: left;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.alert-box-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.alert-banner.alert-drill {
+    margin-top: 16px;
+    background: #fffbeb;
+    border: 1.5px solid #b45309;
+    color: #78350f;
+}
+
+.alert-banner.alert-drill .badge {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #b45309;
+}
+
+.alert-banner.alert-emergency {
+    margin-top: 16px;
+    background: #fef2f2;
+    border: 1.5px solid #b42318;
+    color: #7f1d1d;
+}
+
+.alert-banner.alert-emergency .badge {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #b42318;
+}
+
+.text-large .alert-box-head strong {
+    font-size: 1.2em;
+}
+
+.text-large #alert-instruction-text {
+    font-size: 1.18em;
+    line-height: 1.65;
+}
+
+.high-contrast.alert-acc-card,
+.high-contrast .alert-banner,
+.high-contrast .alert-banner strong,
+.high-contrast .alert-banner p,
+.high-contrast .alert-banner span {
+    background: #122631;
+    color: #ffffff;
+    border-color: #ffffff;
+}

@@ -888,5 +888,149 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
     renderCaregiverPanel();
     renderMemoryChat();
 
+    /* ---------- EP02 & EP03 (US11 - US24): Simulated Alerts, Drill vs Emergency & Accessibility ---------- */
+    var alertAccPanel = document.getElementById('alert-acc-panel');
+    var alertStatusBadge = document.getElementById('alert-status-badge');
+    var btnHighContrast = document.getElementById('btn-high-contrast');
+    var btnLargeText = document.getElementById('btn-large-text');
+    var btnListenInstruction = document.getElementById('btn-listen-instruction');
+    var btnRepeatInstruction = document.getElementById('btn-repeat-instruction');
+    var btnSimulateEarthquake = document.getElementById('btn-simulate-earthquake');
+    var btnTriggerEmergency = document.getElementById('btn-trigger-emergency');
+
+    var alertDisplayBox = document.getElementById('alert-display-box');
+    var alertModeLabel = document.getElementById('alert-mode-label');
+    var alertTypeText = document.getElementById('alert-type-text');
+    var alertInstructionText = document.getElementById('alert-instruction-text');
+    var alertFeedbackNote = document.getElementById('alert-feedback-note');
+
+    var lastSpokenInstruction = 'Primera instrucción: Mantente calmado y ubícate en zona segura.';
+
+    if (btnHighContrast && alertAccPanel) {
+        btnHighContrast.addEventListener('click', function () {
+            var enabled = alertAccPanel.classList.toggle('high-contrast');
+            btnHighContrast.setAttribute('aria-pressed', String(enabled));
+        });
+    }
+
+    if (btnLargeText && alertAccPanel) {
+        btnLargeText.addEventListener('click', function () {
+            var enabled = alertAccPanel.classList.toggle('text-large');
+            btnLargeText.setAttribute('aria-pressed', String(enabled));
+        });
+    }
+
+    function playAlertSignal(isEmergency) {
+        var feedbackParts = [];
+
+        if ('vibrate' in navigator) {
+            try {
+                navigator.vibrate(isEmergency ? [400, 120, 400, 120, 550] : [200, 100, 200]);
+                feedbackParts.push('Vibración activada');
+            } catch (err) { /* ignore vibration errors */ }
+        }
+
+        try {
+            var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+                var audioCtx = new AudioContextClass();
+                var oscillator = audioCtx.createOscillator();
+                var gainNode = audioCtx.createGain();
+
+                oscillator.type = isEmergency ? 'sawtooth' : 'triangle';
+                oscillator.frequency.setValueAtTime(isEmergency ? 880 : 523, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + (isEmergency ? 0.45 : 0.25));
+                feedbackParts.push('alerta sonora reproducida');
+            }
+        } catch (err) { /* ignore audio errors */ }
+
+        if (alertFeedbackNote) {
+            alertFeedbackNote.textContent = feedbackParts.length
+                ? 'Aviso: ' + feedbackParts.join(' Y ') + '.'
+                : 'Alerta visual mostrada (sin vibración ni sonido disponible en este dispositivo).';
+        }
+    }
+
+    function renderAlertMode(options) {
+        if (!alertDisplayBox) return;
+
+        alertDisplayBox.hidden = false;
+        alertDisplayBox.classList.remove('alert-drill', 'alert-emergency');
+        alertDisplayBox.classList.add(options.isEmergency ? 'alert-emergency' : 'alert-drill');
+
+        if (alertModeLabel) {
+            alertModeLabel.textContent = options.isEmergency ? 'EMERGENCIA REAL' : 'MODO SIMULACRO';
+        }
+        if (alertStatusBadge) {
+            alertStatusBadge.textContent = options.isEmergency ? 'EMERGENCIA ACTIVA' : 'SIMULACRO ACTIVO';
+            alertStatusBadge.className = options.isEmergency ? 'badge badge-red' : 'badge badge-amber';
+        }
+        if (alertTypeText) {
+            alertTypeText.textContent = 'Tipo de emergencia: ' + options.emergencyType;
+        }
+        if (alertInstructionText) {
+            alertInstructionText.textContent = 'Primera instrucción: ' + options.firstInstruction;
+        }
+
+        lastSpokenInstruction =
+            (options.isEmergency ? 'Emergencia Real. ' : 'Modo Simulacro. ') +
+            'Tipo de emergencia: ' + options.emergencyType + '. ' +
+            'Primera instrucción: ' + options.firstInstruction;
+
+        playAlertSignal(options.isEmergency);
+    }
+
+    if (btnSimulateEarthquake) {
+        btnSimulateEarthquake.addEventListener('click', function () {
+            renderAlertMode({
+                isEmergency: false,
+                emergencyType: 'Sismo (Simulacro)',
+                firstInstruction: 'Mantente calmado, alejate del vidrio y objetos pesados, y dirígete a la zona segura.'
+            });
+        });
+    }
+
+    if (btnTriggerEmergency) {
+        btnTriggerEmergency.addEventListener('click', function () {
+            renderAlertMode({
+                isEmergency: true,
+                emergencyType: 'Sismo (Emergencia Real)',
+                firstInstruction: 'Búscate un refugio seguro, protégete de la caída de objetos y no uses los ascensores.'
+            });
+        });
+    }
+
+    function speakInstruction(isRepeat) {
+        if (!('speechSynthesis' in window)) {
+            if (alertFeedbackNote) {
+                alertFeedbackNote.textContent = 'La síntesis de voz no es compatible con este navegador.';
+            }
+            return;
+        }
+        window.speechSynthesis.cancel();
+        var prefix = isRepeat ? 'Repetir instrucción. ' : '';
+        var utterance = new SpeechSynthesisUtterance(prefix + lastSpokenInstruction);
+        utterance.lang = 'es-PE';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    if (btnListenInstruction) {
+        btnListenInstruction.addEventListener('click', function () {
+            speakInstruction(false);
+        });
+    }
+
+    if (btnRepeatInstruction) {
+        btnRepeatInstruction.addEventListener('click', function () {
+            speakInstruction(true);
+        });
+    }
+
     renderChecklist();
 })();

@@ -479,6 +479,53 @@
             </div>
         </section>
 
+        <!-- EP02 & EP03 (US11 - US24): Simulated Alerts, Drill vs Emergency & Accessibility -->
+        <section class="block wrap" id="alerts-accessibility" aria-labelledby="alerts-acc-heading">
+            <h2 id="alerts-acc-heading">Alertas y Accesibilidad</h2>
+
+            <div class="card alert-acc-card" id="alert-acc-panel">
+                <div class="card-head">
+                    <h3>Modo de Alerta y Controles de Lectura</h3>
+                    <span class="badge badge-teal" id="alert-status-badge">En Espera</span>
+                </div>
+
+                <div class="btn-row" role="group" aria-label="Controles de accesibilidad">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-high-contrast" aria-pressed="false">
+                        <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> alto contraste
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-large-text" aria-pressed="false">
+                        <i class="fa-solid fa-text-height" aria-hidden="true"></i> Texto grande
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-listen-instruction">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Escuchar instrucciones
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-repeat-instruction">
+                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Repetir instrucciones
+                    </button>
+                </div>
+
+                <hr class="divider">
+
+                <div class="btn-row" role="group" aria-label="Alert simulation and emergency triggers">
+                    <button type="button" class="btn" id="btn-simulate-earthquake">
+                        <i class="fa-solid fa-house-crack" aria-hidden="true"></i> Simular Sismo
+                    </button>
+                    <button type="button" class="btn btn-help" id="btn-trigger-emergency">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Emergencia real
+                    </button>
+                </div>
+
+                <div class="alert-banner alert-drill" id="alert-display-box" role="alert" aria-live="assertive" hidden>
+                    <div class="alert-box-head">
+                        <span class="badge" id="alert-mode-label">SIMULACRO</span>
+                        <strong id="alert-type-text">Tipo de emergencia:Sismos(simulacro)</strong>
+                    </div>
+                    <p id="alert-instruction-text">Primera instrucción: Mantente tranquilo, alejate del vidrio y dirígete a la zona segura.</p>
+                    <p class="muted-text" id="alert-feedback-note"></p>
+                </div>
+            </div>
+        </section>
+
         <!-- EP04 (US25 - US34): Coordinación con el cuidador -->
         <section class="caregiver-band" id="coordinacion-cuidador" aria-labelledby="caregiver-heading">
             <div class="wrap">
