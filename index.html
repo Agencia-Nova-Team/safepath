@@ -52,6 +52,7 @@
                 <a href="#inicio">Inicio</a>
                 <a href="#sobre">Sobre SafePath</a>
                 <a href="#funciones">Funcionalidades</a>
+                <a href="#rutas">Rutas</a>
                 <a href="#preguntas">Preguntas</a>
                 <a href="#contacto">Contacto</a>
             </nav>
@@ -592,6 +593,122 @@
             </div>
         </section>
 
+        <!-- EP01 (US01 - US10): Rutas de evacuación adaptadas · Mihael Quispe -->
+        <section class="routes-band" id="rutas" aria-labelledby="routes-heading">
+            <div class="wrap">
+                <h2 id="routes-heading">Ruta de evacuación según tu perfil</h2>
+                <p class="routes-sub">
+                    SafePath lee tu perfil de movilidad y te guía paso a paso hasta la zona segura. Si encuentras un
+                    obstáculo, la ruta cambia y te explicamos por qué. Demostración con datos fijos del aula 302.
+                </p>
+
+                <div class="routes-grid">
+                    <!-- US01, US02, US03, US05, US08: ruta según perfil, destino y accesibilidad -->
+                    <article class="card prep-card" id="route-summary-card" aria-labelledby="route-summary-title">
+                        <div class="card-head">
+                            <h3 id="route-summary-title">Tu ruta</h3>
+                            <span class="badge badge-teal" id="route-profile-badge">Perfil: silla de ruedas</span>
+                        </div>
+
+                        <div class="alert-banner alert-warn" id="route-profile-missing" role="alert" hidden>
+                            <strong>Completa tu perfil de movilidad</strong>
+                            <p>Para mostrarte una ruta segura necesitamos saber cómo te desplazas.</p>
+                            <a class="btn btn-sm" href="#accessibility-profile">Ir a mi perfil</a>
+                        </div>
+
+                        <div id="route-summary-body">
+                            <div class="route-destination">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                <div>
+                                    <span class="muted-text">Destino</span>
+                                    <strong id="route-destination">Patio central · Zona segura Z&#8209;1</strong>
+                                    <span class="muted-text" id="route-meta">4 pasos · 3 min aprox.</span>
+                                </div>
+                            </div>
+
+                            <p class="route-type" id="route-type"></p>
+
+                            <ol class="route-steps" id="route-steps-list" aria-label="Pasos de la ruta"></ol>
+
+                            <div class="btn-row">
+                                <button class="btn" type="button" id="route-start-btn">
+                                    <i class="fa-solid fa-person-walking-arrow-right" aria-hidden="true"></i>
+                                    Iniciar guiado
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- US04, US06, US07, US09, US10: guiado, obstáculo, ruta alternativa y llegada -->
+                    <article class="card prep-card" id="route-guide-card" aria-labelledby="route-guide-title">
+                        <div class="card-head">
+                            <h3 id="route-guide-title">Guiado paso a paso</h3>
+                            <span class="badge badge-amber" id="route-state-badge">Sin iniciar</span>
+                        </div>
+
+                        <div class="alert-banner alert-warn" id="route-change-banner" role="alert" hidden>
+                            <strong id="route-change-title">Cambiamos tu ruta</strong>
+                            <p id="route-change-detail"></p>
+                        </div>
+
+                        <p class="muted-text" id="route-guide-idle">
+                            Pulsa <strong>Iniciar guiado</strong> para recibir las instrucciones una por una.
+                        </p>
+
+                        <div id="route-player" hidden>
+                            <div class="progress-head">
+                                <span id="route-progress-label">Paso 1 de 4</span>
+                                <span id="route-progress-pct">25%</span>
+                            </div>
+                            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                aria-valuenow="25" aria-labelledby="route-progress-label" id="route-progressbar">
+                                <div class="progress-fill" id="route-progress-fill" style="width:25%"></div>
+                            </div>
+
+                            <div class="drill-step-box route-step-box" id="route-step-box" aria-live="polite">
+                                <h4 id="route-step-title"></h4>
+                                <p id="route-step-detail"></p>
+                            </div>
+
+                            <div class="btn-row">
+                                <button class="btn btn-outline btn-sm" type="button" id="route-prev-btn">Anterior</button>
+                                <button class="btn btn-sm" type="button" id="route-next-btn">Siguiente paso</button>
+                                <button class="btn btn-outline btn-sm" type="button" id="route-speak-btn">
+                                    <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Escuchar
+                                </button>
+                            </div>
+                            <div class="btn-row">
+                                <button class="btn btn-sm btn-obstacle" type="button" id="route-obstacle-btn">
+                                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Hay un obstáculo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="route-arrival" id="route-arrival" hidden>
+                            <i class="fa-solid fa-circle-check route-arrival-icon" aria-hidden="true"></i>
+                            <h4 id="route-arrival-title" tabindex="-1">Llegaste a la zona segura</h4>
+                            <p id="route-arrival-detail">Patio central · Zona segura Z&#8209;1. Quédate aquí y sigue las
+                                indicaciones de los brigadistas.</p>
+                            <p class="route-question">¿Cómo estás?</p>
+                            <div class="btn-row route-arrival-actions">
+                                <button class="btn btn-safe" type="button" id="route-safe-btn">
+                                    <i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Estoy a salvo
+                                </button>
+                                <button class="btn btn-help" type="button" id="route-help-btn">
+                                    <i class="fa-solid fa-bell" aria-hidden="true"></i> Necesito ayuda
+                                </button>
+                            </div>
+                            <button class="btn btn-outline btn-sm" type="button" id="route-restart-btn">
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Repetir ruta
+                            </button>
+                        </div>
+
+                        <p class="status-note" id="route-feedback" role="status" aria-live="polite"></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="commit">
             <h2>Compromiso con la Accesibilidad</h2>
             <p>
@@ -862,6 +979,7 @@
         </div>
     </div>
     <script type="module" src="assets/scripts/main.js"></script>
+    <script defer src="assets/scripts/evacuation-route.js"></script>
 </body>
 
 </html>

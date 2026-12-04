@@ -1777,3 +1777,221 @@ footer .copy {
     }
 }
 
+
+/* ---- EP01 (US01 - US10): Rutas de evacuación adaptadas ---- */
+.routes-band {
+    background: var(--band);
+    padding: 72px 0;
+    text-align: center;
+}
+
+.routes-sub {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #263238;
+}
+
+.routes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    text-align: left;
+    align-items: start;
+}
+
+.route-destination {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #e1f3f3;
+    margin-bottom: 14px;
+}
+
+.route-destination i {
+    font-size: 24px;
+    color: #1f6b4e;
+    margin-top: 4px;
+}
+
+.route-destination div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.route-destination strong {
+    font-size: 17px;
+    color: var(--navy);
+}
+
+.route-type {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0b5e60;
+    margin-bottom: 12px;
+}
+
+.route-steps {
+    list-style: none;
+    counter-reset: route-step;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.route-steps li {
+    counter-increment: route-step;
+    position: relative;
+    padding: 12px 14px 12px 54px;
+    border: 1px solid #dce4ea;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 48px;
+}
+
+.route-steps li::before {
+    content: counter(route-step);
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+}
+
+.route-steps li.done {
+    color: #475467;
+    background: #f6f9fb;
+}
+
+.route-steps li.done::before {
+    content: "\2713";
+    background: #379974;
+}
+
+.route-steps li.current {
+    border: 2px solid var(--teal);
+    font-weight: 600;
+}
+
+.route-step-box {
+    margin-top: 16px;
+}
+
+.btn-obstacle {
+    background: #b45309;
+    border-color: #b45309;
+    color: #fff;
+}
+
+.btn-obstacle:hover {
+    background: #92400e;
+    border-color: #92400e;
+}
+
+.btn-safe {
+    background: #1f6b4e;
+    border-color: #1f6b4e;
+    color: #fff;
+}
+
+.btn-safe:hover {
+    background: #17553e;
+}
+
+.route-arrival {
+    text-align: center;
+    padding: 8px 4px 4px;
+}
+
+.route-arrival[hidden],
+#route-safe-btn[hidden],
+#route-player[hidden],
+#route-summary-body[hidden] {
+    display: none;
+}
+
+.route-arrival-icon {
+    font-size: 56px;
+    color: #379974;
+    margin-bottom: 10px;
+}
+
+.route-arrival.arrival-stopped .route-question {
+    display: none;
+}
+
+.route-arrival.arrival-stopped .route-arrival-icon {
+    color: #b45309;
+}
+
+.route-arrival.arrival-stopped .route-arrival-icon::before {
+    content: "\f071";
+}
+
+.route-arrival h4 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.route-arrival h4:focus {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+}
+
+.route-question {
+    font-weight: 700;
+    margin: 14px 0 4px;
+}
+
+.route-arrival-actions {
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.route-arrival-actions .btn {
+    min-width: 170px;
+    justify-content: center;
+}
+
+.status-note.status-alert {
+    color: #991b1b;
+}
+
+#route-guide-card .btn,
+#route-summary-card .btn {
+    min-height: 44px;
+}
+
+@media (max-width: 1000px) {
+    .routes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .routes-band {
+        padding: 56px 16px;
+    }
+
+    .route-arrival-actions .btn {
+        width: 100%;
+    }
+}
+
+#rutas .btn-outline {
+    border: 1.5px solid #8a99a5;
+}
