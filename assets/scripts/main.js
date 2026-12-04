@@ -7,9 +7,9 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
     'use strict';
 
     /* ---------- Formulario de contacto ---------- */
-    var form = document.getElementById('form-contacto');
-    var aviso = document.getElementById('aviso');
-    var btnCerrar = document.getElementById('aviso-cerrar');
+    var form = document.getElementById('contact-form');
+    var aviso = document.getElementById('notice-modal');
+    var btnCerrar = document.getElementById('notice-close');
     var ultimoFoco = null;
 
     if (form) {
@@ -23,15 +23,15 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
             var nombre = form.elements['nombre'];
             var correo = form.elements['correo'];
             var mensaje = form.elements['mensaje'];
-            [nombre, correo, mensaje].forEach(function (c) { c.classList.remove('invalido'); });
+            [nombre, correo, mensaje].forEach(function (c) { c.classList.remove('invalid'); });
 
             var msg = '';
-            if (nombre.value.trim().length < 2) { msg = 'Escribe tu nombre completo.'; nombre.classList.add('invalido'); }
-            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim())) { msg = 'Escribe un correo electrónico válido.'; correo.classList.add('invalido'); }
-            else if (mensaje.value.trim().length < 10) { msg = 'El mensaje debe tener al menos 10 caracteres.'; mensaje.classList.add('invalido'); }
+            if (nombre.value.trim().length < 2) { msg = 'Escribe tu nombre completo.'; nombre.classList.add('invalid'); }
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value.trim())) { msg = 'Escribe un correo electrónico válido.'; correo.classList.add('invalid'); }
+            else if (mensaje.value.trim().length < 10) { msg = 'El mensaje debe tener al menos 10 caracteres.'; mensaje.classList.add('invalid'); }
 
             error.textContent = msg;
-            if (msg) { form.querySelector('.invalido').focus(); return; }
+            if (msg) { form.querySelector('.invalid').focus(); return; }
             form.reset();
             abrirAviso();
         });
@@ -61,7 +61,7 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
             entradas.forEach(function (entrada) {
                 if (entrada.isIntersecting) {
                     enlaces.forEach(function (a) {
-                        a.classList.toggle('activo', a.getAttribute('href') === '#' + entrada.target.id);
+                        a.classList.toggle('active', a.getAttribute('href') === '#' + entrada.target.id);
                     });
                 }
             });
@@ -73,8 +73,8 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
     }
 
     /* ---------- Contador de caracteres del mensaje ---------- */
-    var campoMensaje = document.getElementById('c-mensaje');
-    var contador = document.getElementById('contador');
+    var campoMensaje = document.getElementById('c-message');
+    var contador = document.getElementById('char-counter');
     if (campoMensaje && contador) {
         var maximo = campoMensaje.maxLength;
         var actualizarContador = function () {
@@ -85,7 +85,7 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
     }
 
     /* ---------- Botón «Volver arriba» ---------- */
-    var subir = document.getElementById('subir');
+    var subir = document.getElementById('scroll-top');
     if (subir) {
         window.addEventListener('scroll', function () {
             subir.hidden = window.scrollY < 400;
@@ -94,26 +94,26 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
 
     /* ---------- Menú desplegable en móvil ---------- */
     var navToggle = document.querySelector('.nav-toggle');
-    var menuPrincipal = document.getElementById('menu-principal');
+    var menuPrincipal = document.getElementById('main-menu');
 
     if (navToggle && menuPrincipal) {
         navToggle.addEventListener('click', function () {
-            var abierto = menuPrincipal.classList.toggle('abierto');
+            var abierto = menuPrincipal.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', String(abierto));
             navToggle.setAttribute('aria-label', abierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
         });
 
         menuPrincipal.querySelectorAll('a').forEach(function (enlace) {
             enlace.addEventListener('click', function () {
-                menuPrincipal.classList.remove('abierto');
+                menuPrincipal.classList.remove('open');
                 navToggle.setAttribute('aria-expanded', 'false');
                 navToggle.setAttribute('aria-label', 'Abrir menú de navegación');
             });
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && menuPrincipal.classList.contains('abierto')) {
-                menuPrincipal.classList.remove('abierto');
+            if (e.key === 'Escape' && menuPrincipal.classList.contains('open')) {
+                menuPrincipal.classList.remove('open');
                 navToggle.setAttribute('aria-expanded', 'false');
                 navToggle.setAttribute('aria-label', 'Abrir menú de navegación');
                 navToggle.focus();
@@ -652,6 +652,241 @@ console.log("Conexión exitosa con Firebase. Proyecto:", app.options.projectId);
             });
         });
     }
+    /* ---------- EP04: Coordinación con el cuidador (en memoria) ---------- */
+    var memoryCoordinationState = {
+        familyStatus: 'En camino', // 'A salvo' | 'Necesita ayuda' | 'En camino'
+        lastUpdated: 'Ahora',
+        assistanceRequested: false,
+        assistanceConfirmed: false,
+        isOnline: true,
+        hasLinkedCaregiver: true,
+        messages: [
+            {
+                sender: 'caregiver',
+                senderLabel: 'Cuidador',
+                text: 'Estoy atento a tu evacuación. Avísame si necesitas asistencia o cuando llegues a zona segura.',
+                time: getShortTimeNow()
+            }
+        ]
+    };
+
+    function getShortTimeNow() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    var safeBtn = document.getElementById('btn-mark-safe');
+    var onWayBtn = document.getElementById('btn-mark-on-way');
+    var requestAssistanceBtn = document.getElementById('btn-request-assistance');
+    var confirmAssistanceBtn = document.getElementById('btn-confirm-assistance');
+    var clearChatBtn = document.getElementById('btn-clear-memory-chat');
+    var onlineToggle = document.getElementById('toggle-caregiver-online');
+    var linkedToggle = document.getElementById('toggle-caregiver-linked');
+    var networkBadge = document.getElementById('caregiver-network-badge');
+    var familyStatusBadge = document.getElementById('caregiver-family-status-badge');
+    var caregiverSummaryBox = document.getElementById('caregiver-summary-box');
+    var caregiverFeedback = document.getElementById('caregiver-action-feedback');
+    var chatLogEl = document.getElementById('memory-chat-log');
+    var chatFormEl = document.getElementById('memory-chat-form');
+    var chatRoleEl = document.getElementById('chat-role-select');
+    var chatInputEl = document.getElementById('chat-message-input');
+
+    function pushMemoryMessage(sender, text) {
+        var cleanText = text.trim();
+        if (!cleanText) return;
+        memoryCoordinationState.messages.push({
+            sender: sender,
+            senderLabel: sender === 'elder' ? 'Adulto mayor' : 'Cuidador',
+            text: cleanText,
+            time: getShortTimeNow()
+        });
+        renderMemoryChat();
+    }
+
+    function renderMemoryChat() {
+        if (!chatLogEl) return;
+        if (!memoryCoordinationState.messages.length) {
+            chatLogEl.innerHTML = '<p class="muted-text">No hay mensajes en memoria en esta sesión.</p>';
+            return;
+        }
+
+        chatLogEl.innerHTML = memoryCoordinationState.messages.map(function (msg) {
+            var bubbleModifier = msg.sender === 'elder' ? 'chat-bubble--elder' : 'chat-bubble--caregiver';
+            return '<div class="chat-bubble ' + bubbleModifier + '">' +
+                '<div class="chat-bubble-meta">' +
+                '<span>' + msg.senderLabel + '</span>' +
+                '<span>' + msg.time + '</span>' +
+                '</div>' +
+                '<p>' + msg.text + '</p>' +
+                '</div>';
+        }).join('');
+
+        chatLogEl.scrollTop = chatLogEl.scrollHeight;
+    }
+
+    function renderCaregiverPanel() {
+        if (networkBadge) {
+            if (memoryCoordinationState.isOnline) {
+                networkBadge.className = 'badge badge-teal';
+                networkBadge.innerHTML = '<i class="fa-solid fa-wifi" aria-hidden="true"></i> En línea';
+            } else {
+                networkBadge.className = 'badge badge-amber';
+                networkBadge.innerHTML = '<i class="fa-solid fa-wifi" aria-hidden="true"></i> Sin conexión';
+            }
+        }
+
+        if (familyStatusBadge) {
+            var status = memoryCoordinationState.familyStatus;
+            if (status === 'A salvo') {
+                familyStatusBadge.className = 'badge badge-emerald';
+                familyStatusBadge.innerHTML = '<i class="fa-solid fa-shield-heart" aria-hidden="true"></i> A salvo';
+            } else if (status === 'Necesita ayuda') {
+                familyStatusBadge.className = 'badge badge-red';
+                familyStatusBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Necesita ayuda';
+            } else {
+                familyStatusBadge.className = 'badge badge-teal';
+                familyStatusBadge.innerHTML = '<i class="fa-solid fa-route" aria-hidden="true"></i> En camino';
+            }
+        }
+
+        if (caregiverSummaryBox) {
+            var profileRef = window.SafePathProfile || {};
+            var sharingNote = profileRef.shareWithCaregiver === false
+                ? 'Perfil de movilidad oculto por privacidad del adulto mayor.'
+                : 'Movilidad compartida: ' + (mobilityLabels[profileRef.mobility] || 'Uso silla de ruedas') + '.';
+
+            var linkedNote = memoryCoordinationState.hasLinkedCaregiver
+                ? 'Cuidador vinculado activo · Última actualización: ' + memoryCoordinationState.lastUpdated + '.'
+                : 'Sin cuidador vinculado activo · Última actualización: ' + memoryCoordinationState.lastUpdated + '.';
+
+            var confirmNote = memoryCoordinationState.assistanceConfirmed
+                ? 'Recepción de asistencia confirmada por el cuidador.'
+                : (memoryCoordinationState.assistanceRequested
+                    ? 'Solicitud de asistencia pendiente de confirmación.'
+                    : 'Sin solicitudes de asistencia pendientes.');
+
+            caregiverSummaryBox.innerHTML =
+                '<p><strong>Estado del familiar:</strong> ' + memoryCoordinationState.familyStatus + '</p>' +
+                '<p>' + linkedNote + '</p>' +
+                '<p>' + sharingNote + '</p>' +
+                '<p class="muted-text">' + confirmNote + '</p>';
+        }
+    }
+
+    function setFamilyCoordinationStatus(nextStatus, noteText) {
+        memoryCoordinationState.familyStatus = nextStatus;
+        memoryCoordinationState.lastUpdated = getShortTimeNow();
+        if (nextStatus === 'A salvo') {
+            memoryCoordinationState.assistanceRequested = false;
+            memoryCoordinationState.assistanceConfirmed = false;
+        }
+        renderCaregiverPanel();
+        if (caregiverFeedback && noteText) {
+            caregiverFeedback.textContent = noteText;
+        }
+    }
+
+    if (safeBtn) {
+        safeBtn.addEventListener('click', function () {
+            setFamilyCoordinationStatus('A salvo', 'Estado actualizado a "A salvo" en la sesión actual.');
+            pushMemoryMessage('elder', 'Llegué a la zona segura y estoy a salvo.');
+        });
+    }
+
+    if (onWayBtn) {
+        onWayBtn.addEventListener('click', function () {
+            setFamilyCoordinationStatus('En camino', 'Estado actualizado a "En camino" por ruta accesible.');
+            pushMemoryMessage('elder', 'Estoy en camino siguiendo la ruta de evacuación.');
+        });
+    }
+
+    if (requestAssistanceBtn) {
+        requestAssistanceBtn.addEventListener('click', function () {
+            memoryCoordinationState.assistanceRequested = true;
+            memoryCoordinationState.assistanceConfirmed = false;
+
+            if (!memoryCoordinationState.hasLinkedCaregiver) {
+                setFamilyCoordinationStatus(
+                    'Necesita ayuda',
+                    'Estado "Necesita ayuda" marcado. No hay cuidador vinculado activo en esta simulación.'
+                );
+                pushMemoryMessage('elder', 'Solicito asistencia urgente (sin cuidador vinculado activo).');
+                return;
+            }
+
+            if (!memoryCoordinationState.isOnline) {
+                setFamilyCoordinationStatus(
+                    'Necesita ayuda',
+                    'Sin conexión: solicitud de asistencia registrada en memoria como pendiente.'
+                );
+                pushMemoryMessage('elder', 'Solicito asistencia (pendiente por falta de conexión).');
+                return;
+            }
+
+            setFamilyCoordinationStatus(
+                'Necesita ayuda',
+                'Solicitud de asistencia enviada al panel del cuidador.'
+            );
+            pushMemoryMessage('elder', 'Solicito asistencia para evacuar.');
+        });
+    }
+
+    if (confirmAssistanceBtn) {
+        confirmAssistanceBtn.addEventListener('click', function () {
+            if (!memoryCoordinationState.assistanceRequested && memoryCoordinationState.familyStatus !== 'Necesita ayuda') {
+                if (caregiverFeedback) {
+                    caregiverFeedback.textContent = 'No hay una solicitud de asistencia activa por confirmar.';
+                }
+                return;
+            }
+            memoryCoordinationState.assistanceConfirmed = true;
+            memoryCoordinationState.lastUpdated = getShortTimeNow();
+            renderCaregiverPanel();
+            if (caregiverFeedback) {
+                caregiverFeedback.textContent = 'El cuidador confirmó la recepción de la solicitud de ayuda.';
+            }
+            pushMemoryMessage('caregiver', 'Recibí tu solicitud de ayuda. Voy en camino a apoyarte.');
+        });
+    }
+
+    if (onlineToggle) {
+        onlineToggle.addEventListener('change', function () {
+            memoryCoordinationState.isOnline = onlineToggle.checked;
+            memoryCoordinationState.lastUpdated = getShortTimeNow();
+            renderCaregiverPanel();
+        });
+    }
+
+    if (linkedToggle) {
+        linkedToggle.addEventListener('change', function () {
+            memoryCoordinationState.hasLinkedCaregiver = linkedToggle.checked;
+            memoryCoordinationState.lastUpdated = getShortTimeNow();
+            renderCaregiverPanel();
+        });
+    }
+
+    if (clearChatBtn) {
+        clearChatBtn.addEventListener('click', function () {
+            memoryCoordinationState.messages = [];
+            renderMemoryChat();
+        });
+    }
+
+    if (chatFormEl && chatInputEl && chatRoleEl) {
+        chatFormEl.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = chatInputEl.value.trim();
+            if (!val) return;
+            pushMemoryMessage(chatRoleEl.value, val);
+            chatInputEl.value = '';
+            chatInputEl.focus();
+        });
+    }
+
+    window.addEventListener('safepath:profile-changed', renderCaregiverPanel);
+
+    renderCaregiverPanel();
+    renderMemoryChat();
 
     renderChecklist();
 })();
