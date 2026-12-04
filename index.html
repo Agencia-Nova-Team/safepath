@@ -44,11 +44,11 @@
                     </text>
                 </svg>
             </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-menu"
                 aria-label="Abrir menú de navegación">
                 <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
-            <nav id="menu-principal" aria-label="Principal">
+            <nav id="main-menu" aria-label="Principal">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobre">Sobre SafePath</a>
                 <a href="#funciones">Funcionalidades</a>
@@ -478,6 +478,120 @@
             </div>
         </section>
 
+        <!-- EP04 (US25 - US34): Coordinación con el cuidador -->
+        <section class="caregiver-band" id="coordinacion-cuidador" aria-labelledby="caregiver-heading">
+            <div class="wrap">
+                <h2 id="caregiver-heading">Coordinación con el cuidador</h2>
+                <p class="caregiver-sub">
+                    Simulación en memoria de comunicación entre adulto mayor y cuidador, seguimiento de estado y
+                    solicitud de asistencia. Se reinicia al recargar la página.
+                </p>
+
+                <div class="caregiver-grid">
+                    <!-- Vista del adulto mayor y solicitud de asistencia -->
+                    <article class="card caregiver-card" id="elder-actions-card" aria-label="Acciones del adulto mayor">
+                        <div class="card-head">
+                            <h3>Adulto mayor: Don José Quiroz</h3>
+                            <span class="badge badge-teal" id="caregiver-network-badge">
+                                <i class="fa-solid fa-wifi" aria-hidden="true"></i> En línea
+                            </span>
+                        </div>
+
+                        <p class="muted-text">
+                            Actualiza tu estado durante la evacuación o solicita asistencia directa a tu cuidador.
+                        </p>
+
+                        <div class="status-btn-group" role="group" aria-label="Cambiar estado de evacuación">
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-mark-safe">
+                                <i class="fa-solid fa-shield-heart" aria-hidden="true"></i> A salvo
+                            </button>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-mark-on-way">
+                                <i class="fa-solid fa-route" aria-hidden="true"></i> En camino
+                            </button>
+                            <button type="button" class="btn btn-sm btn-help" id="btn-request-assistance">
+                                <i class="fa-solid fa-bell" aria-hidden="true"></i> Solicitar asistencia
+                            </button>
+                        </div>
+
+                        <div class="caregiver-toggles">
+                            <label class="choice-row">
+                                <input type="checkbox" id="toggle-caregiver-online" checked>
+                                <span>Simular conexión activa</span>
+                            </label>
+                            <label class="choice-row">
+                                <input type="checkbox" id="toggle-caregiver-linked" checked>
+                                <span>Cuidador vinculado disponible</span>
+                            </label>
+                        </div>
+
+                        <p class="status-note" id="caregiver-action-feedback" role="status" aria-live="polite"></p>
+                    </article>
+
+                    <!-- Panel del cuidador -->
+                    <article class="card caregiver-card" id="caregiver-status-card" aria-label="Panel del cuidador">
+                        <div class="card-head">
+                            <h3>Panel del cuidador: David Castillo </h3>
+                            <span class="badge badge-teal" id="caregiver-family-status-badge">
+                                <i class="fa-solid fa-route" aria-hidden="true"></i> En camino
+                            </span>
+                        </div>
+
+                        <div class="info-panel caregiver-summary-box" id="caregiver-summary-box" aria-live="polite"></div>
+
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-confirm-assistance">
+                                <i class="fa-solid fa-check-double" aria-hidden="true"></i> Confirmar recepción de ayuda
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Chat simulado en memoria (se borra al recargar) -->
+                    <article class="card caregiver-card caregiver-chat-card" id="caregiver-chat-card"
+                        aria-label="Chat simulado en memoria">
+                        <div class="card-head">
+                            <h3>
+                                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                                Chat en memoria
+                            </h3>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-clear-memory-chat">
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Limpiar chat
+                            </button>
+                        </div>
+
+                        <p class="muted-text">
+                            Mensajes guardados solo en memoria de sesión (se borran al recargar).
+                        </p>
+
+                        <div class="memory-chat-log" id="memory-chat-log" role="log" aria-live="polite"></div>
+
+                        <form class="memory-chat-form" id="memory-chat-form">
+                            <div class="field">
+                                <label for="chat-role-select">Enviar como</label>
+                                <div class="selwrap">
+                                    <select class="input" id="chat-role-select">
+                                        <option value="elder">Adulto mayor</option>
+                                        <option value="caregiver">Cuidador</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="chat-message-input">Mensaje</label>
+                                <div class="chat-send-row">
+                                    <input class="input" id="chat-message-input" type="text" maxlength="240"
+                                        placeholder="Escribe un mensaje breve..." autocomplete="off">
+                                    <button type="submit" class="btn btn-sm" id="btn-send-chat-message">
+                                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="commit">
             <h2>Compromiso con la Accesibilidad</h2>
             <p>
@@ -588,22 +702,22 @@
             <p class="sub">¿Tienes preguntas, quieres probar SafePath con tu institución o proponer una alianza?
                 Escríbenos y te respondemos.</p>
             <div class="contact-grid">
-                <form class="card" id="form-contacto" action="#" novalidate>
+                <form class="card" id="contact-form" action="#" novalidate>
                     <div class="row2">
                         <div class="field">
-                            <label for="c-nombre">Nombre</label>
-                            <input class="input" id="c-nombre" name="nombre" type="text"
+                            <label for="c-name">Nombre</label>
+                            <input class="input" id="c-name" name="nombre" type="text"
                                 placeholder="Tu nombre completo" autocomplete="name">
                         </div>
                         <div class="field">
-                            <label for="c-correo">Correo electrónico</label>
-                            <input class="input" id="c-correo" name="correo" type="email"
+                            <label for="c-email">Correo electrónico</label>
+                            <input class="input" id="c-email" name="correo" type="email"
                                 placeholder="nombre@correo.com" autocomplete="email">
                         </div>
                     </div>
                     <div class="field">
-                        <label for="c-motivo">Motivo</label>
-                        <div class="selwrap"><select class="input" id="c-motivo" name="motivo">
+                        <label for="c-reason">Motivo</label>
+                        <div class="selwrap"><select class="input" id="c-reason" name="motivo">
                                 <option>Consulta general</option>
                                 <option>Alianza institucional</option>
                                 <option>Soporte</option>
@@ -612,10 +726,10 @@
                         </div>
                     </div>
                     <div class="field">
-                        <label for="c-mensaje">Mensaje</label>
-                        <textarea class="input" id="c-mensaje" name="mensaje" maxlength="500"
+                        <label for="c-message">Mensaje</label>
+                        <textarea class="input" id="c-message" name="mensaje" maxlength="500"
                             placeholder="Cuéntanos en qué podemos ayudarte"></textarea>
-                        <small class="contador" id="contador" aria-live="polite">0/500</small>
+                        <small class="contador" id="char-counter" aria-live="polite">0/500</small>
                     </div>
                     <button class="btn" type="submit">Enviar mensaje
                         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -733,18 +847,18 @@
         </div>
     </footer>
 
-    <a href="#inicio" class="subir" id="subir" aria-label="Volver arriba" hidden>
+    <a href="#inicio" class="scroll-top" id="scroll-top" aria-label="Volver arriba" hidden>
         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
     </a>
 
-    <div class="modal" id="aviso" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo" hidden>
-        <div class="aviso">
-            <div class="aviso-icono">
+    <div class="modal" id="notice-modal" role="dialog" aria-modal="true" aria-labelledby="notice-title" hidden>
+        <div class="notice-box">
+            <div class="notice-icon">
                 <i class="fa-solid fa-check" aria-hidden="true"></i>
             </div>
-            <h2 id="aviso-titulo">¡Mensaje enviado!</h2>
+            <h2 id="notice-title">¡Mensaje enviado!</h2>
             <p>Gracias por escribirnos. Te responderemos en un plazo de 15 días hábiles.</p>
-            <button class="btn" type="button" id="aviso-cerrar">Cerrar</button>
+            <button class="btn" type="button" id="notice-close">Cerrar</button>
         </div>
     </div>
     <script type="module" src="assets/scripts/main.js"></script>

@@ -78,7 +78,7 @@ nav a {
     text-decoration: none;
 }
 
-nav a.activo {
+nav a.active {
     color: var(--teal);
     font-weight: 600;
 }
@@ -1374,7 +1374,7 @@ footer .copy {
 }
 
 /* ---- Formulario: errores ---- */
-.input.invalido {
+.input.invalid {
     border-color: #b3261e;
 }
 
@@ -1401,7 +1401,7 @@ footer .copy {
     display: none;
 }
 
-.aviso {
+.notice-box {
     width: 420px;
     max-width: 100%;
     background: #fff;
@@ -1411,7 +1411,7 @@ footer .copy {
     text-align: center;
 }
 
-.aviso-icono {
+.notice-icon {
     width: 56px;
     height: 56px;
     margin: 0 auto 16px;
@@ -1424,12 +1424,12 @@ footer .copy {
     justify-content: center;
 }
 
-.aviso h2 {
+.notice-box h2 {
     font-size: 22px;
     margin-bottom: 8px;
 }
 
-.aviso p {
+.notice-box p {
     font-size: 15px;
     line-height: 1.55;
     margin-bottom: 24px;
@@ -1446,7 +1446,7 @@ footer .copy {
 }
 
 /* ---- Botón volver arriba ---- */
-.subir {
+.scroll-top {
     position: fixed;
     right: 20px;
     bottom: 20px;
@@ -1464,11 +1464,11 @@ footer .copy {
     box-shadow: 0 6px 14px rgba(18, 48, 74, .25);
 }
 
-.subir[hidden] {
+.scroll-top[hidden] {
     display: none;
 }
 
-.subir:focus-visible {
+.scroll-top:focus-visible {
     outline: 3px solid var(--navy);
     outline-offset: 3px;
 }
@@ -1527,7 +1527,7 @@ footer .copy {
         font-size: 16px;
     }
 
-    header nav.abierto {
+    header nav.open {
         display: flex;
     }
 
@@ -1621,3 +1621,159 @@ footer .copy {
         padding: 44px 0 24px;
     }
 }
+/* ---- EP04: Coordinación con el cuidador ---- */
+.caregiver-band {
+    background: var(--bg);
+    padding: 72px 0;
+    text-align: center;
+}
+
+.caregiver-sub {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #263238;
+}
+
+.caregiver-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    text-align: left;
+    align-items: stretch;
+}
+
+.caregiver-card {
+    background: var(--card);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.status-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 14px;
+}
+
+.btn-help {
+    background: #b42318;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(180, 35, 24, 0.22);
+}
+
+.btn-help:hover {
+    background: #911b12;
+}
+
+.caregiver-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.caregiver-summary-box p {
+    margin-bottom: 10px;
+}
+
+.caregiver-summary-box p:last-child {
+    margin-bottom: 0;
+}
+
+.memory-chat-log {
+    margin: 16px 0;
+    padding: 14px;
+    min-height: 170px;
+    max-height: 230px;
+    overflow-y: auto;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #dce4ea;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-bubble {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    border: 1px solid #dce4ea;
+}
+
+.chat-bubble--elder {
+    background: #e1f3f3;
+    border-color: #b7dfdf;
+}
+
+.chat-bubble--caregiver {
+    background: #f3f5f7;
+    border-color: #d5dde3;
+}
+
+.chat-bubble-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4a5b68;
+    margin-bottom: 6px;
+}
+
+.memory-chat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.memory-chat-form .field {
+    margin-bottom: 0;
+}
+
+.chat-send-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.chat-send-row .input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+@media (max-width: 1000px) {
+    .caregiver-band {
+        padding: 56px 16px;
+    }
+
+    .caregiver-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 760px) {
+    .caregiver-band {
+        padding: 48px 16px;
+    }
+
+    .caregiver-card {
+        padding: 22px 18px;
+        gap: 18px;
+    }
+
+    .status-btn-group .btn,
+    .chat-send-row {
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
